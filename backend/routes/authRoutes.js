@@ -1,0 +1,19 @@
+const express = require("express");
+const router = express.Router();
+
+// Import controller functions
+const { registerUser, loginUser } = require("../controllers/authController");
+
+/**
+ * Route: Register new user
+ * POST /api/auth/register
+ */
+router.post("/register", registerUser);
+
+/**
+ * Route: Login user
+ * POST /api/auth/login
+ */
+router.post("/login", loginUser);
+
+module.exports = router;
